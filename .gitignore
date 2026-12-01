@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- HiRM project ----
+# built data and run outputs are rebuilt, not versioned (see docs/REPRODUCE.md)
+prep_h/
+runs_h/
+data/
+*.bak*
+
+# ---- not published ----
+figs/
+docs/
+*.sbatch
