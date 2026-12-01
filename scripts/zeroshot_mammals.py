@@ -20,7 +20,7 @@ Design, fixed before any score was looked at:
               on genomic windows, so near an exon junction the input differs from training -- stated, not hidden.
   sanity      the transcript's own 5-mer at transcript_site must equal the table's kmer; pairs that do not match
               mean a release mismatch and are dropped and counted.
-  scoring     panrm_train.py --score_seqs with --score_levels glob,mod (zero-shot: no species, no pair level) for
+  scoring     hirm_train.py --score_seqs with --score_levels glob,mod (zero-shot: no species, no pair level) for
               every species; and the species' own head as well where it has an m6A pair.
 
 usage: python -I scripts/zeroshot_mammals.py build <tables_dir> <cdna_dir> <out_dir>

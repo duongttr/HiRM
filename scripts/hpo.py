@@ -258,14 +258,14 @@ if args.sampler_seed == 0 and not any(t.params == CURRENT[args.block] and t.stat
 
 
 def run_one(h, tag, fold, seed):
-    """one panrm_train.py run; returns its best validation macro AUPRC"""
+    """one hirm_train.py run; returns its best validation macro AUPRC"""
     out = Path(args.study) / "runs"
     # The shared cache was built with --dedup_max_mismatch 8 and --dedup_cache_from does NOT re-check that value,
     # so a trial that moves the mismatch threshold has to compute its own masks (a few minutes) or it would train on
     # the mm 8 pairs while reporting mm 6 or 12.
     mm = int(h.get("dedup_max_mismatch", FIXED.get("dedup_max_mismatch", 8)))
     cache = ["--dedup_cache_from", args.dedup.format(fold=fold)] if mm == 8 else []
-    cmd = [sys.executable, "-u", "scripts/panrm_train.py", "--data", args.data, "--out", str(out),
+    cmd = [sys.executable, "-u", "scripts/hirm_train.py", "--data", args.data, "--out", str(out),
            "--encoder", args.encoder,
            "--fold", str(fold), "--seed", str(seed), "--epochs", str(args.epochs), "--patience", str(args.patience),
            "--sampling", "temp", "--tag", tag, *cache,

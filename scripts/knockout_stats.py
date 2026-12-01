@@ -1,4 +1,4 @@
-"""Paired statistics for the head-component knock-out (scripts/panrm_train.py --knockout): per configuration,
+"""Paired statistics for the head-component knock-out (scripts/hirm_train.py --knockout): per configuration,
 macro test AUPRC/AUROC/MCC, the paired change against the full head over the same pairs, the number of pairs that
 lose, and a two-sided Wilcoxon signed-rank test, Holm-corrected over the five knock-outs.
 

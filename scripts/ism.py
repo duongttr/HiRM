@@ -1,4 +1,4 @@
-"""In-silico mutagenesis of a trained PanRM / HiRM (per-dataset or hierarchical head): which nucleotides around a site drive its prediction, per modification.
+"""In-silico mutagenesis of a trained HiRM / HiRM (per-dataset or hierarchical head): which nucleotides around a site drive its prediction, per modification.
 
 For each modification, one dataset (human when it has one, else the one with most test positives) and up to --n test
 positives the model scores above its threshold. Every nucleotide within +-FLANK of the centre is mutated to each of the
@@ -40,7 +40,7 @@ DS_SP = torch.tensor([SPECIES.index(d.split("__")[0]) for d in DATASETS], device
 DS_MOD = torch.tensor([MODS.index(d.split("__")[1]) for d in DATASETS], device=DEVICE)
 
 
-class SharedCNNBiLSTM(nn.Module):                    # panrm_train.py's encoder, to load its weights
+class SharedCNNBiLSTM(nn.Module):                    # hirm_train.py's encoder, to load its weights
     def __init__(self, cfg, n):
         super().__init__()
         d = cfg["embed_dim"]

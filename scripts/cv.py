@@ -1,6 +1,6 @@
 """K-fold x seeds protocol: out-of-fold thresholds, the cross-validated estimate, and the test-set numbers.
 
-Reads the per-fold runs (valpred_<ds>.parquet, written by panrm_train.py) and the test predictions
+Reads the per-fold runs (valpred_<ds>.parquet, written by hirm_train.py) and the test predictions
 (pred_<ds>.parquet) of any number of runs, and writes:
 
   oof_thresholds.csv    per dataset, the threshold maximising MCC on the pooled out-of-fold predictions

@@ -1,5 +1,5 @@
 """HiRM as a standalone module, split into the parts the paper describes. Same computation and weights as
-SharedCNNBiLSTM(hier_head=True) in panrm_train.py; HiRM.load() maps that class's state_dict onto these modules.
+SharedCNNBiLSTM(hier_head=True) in hirm_train.py; HiRM.load() maps that class's state_dict onto these modules.
 
     x (B, 1001) tokens A C G U N = 0 1 2 3 4, dataset index ds (B,)
     1. SequenceEncoder   token embedding -> 3 parallel convs (k 3/7/11) -> 2-layer BiLSTM  -> per-position states (B, L, 2H)

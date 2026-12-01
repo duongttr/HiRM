@@ -37,7 +37,7 @@ sys.path.insert(0, str(ROOT / "figs"))
 WIN = 201                       # nt folded, centred on the site
 HALF = WIN // 2
 PROF = 50                       # +-PROF nt of profile kept per row
-CENTRE_1001 = (1001 - 1) // 2   # the site's index in seq_1001.npy -- the same expression panrm_train.py uses
+CENTRE_1001 = (1001 - 1) // 2   # the site's index in seq_1001.npy -- the same expression hirm_train.py uses
 LETTERS = np.array(list("ACGUN"))
 
 # the 6 assemblies whose intronlessness is not arguable; the other 5 in style.INTRONLESS have few, short introns

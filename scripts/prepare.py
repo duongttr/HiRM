@@ -1,4 +1,4 @@
-"""SubRNAMod -> arrays the PanRM trainer reads, with a leakage-free split.
+"""SubRNAMod -> arrays the HiRM trainer reads, with a leakage-free split.
 
 The published subset (subset_1001nt.parquet) splits site by site, so 89 % of its test positives have a training
 positive of the same dataset within 500 nt: their 1001 nt windows overlap. This script re-splits it:

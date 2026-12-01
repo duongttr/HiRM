@@ -1,4 +1,4 @@
-"""E3 baselines on SubRNAMod, one model per dataset, on exactly the training pairs PanRM used (notebook 02's baselines).
+"""E3 baselines on SubRNAMod, one model per dataset, on exactly the training pairs HiRM used (notebook 02's baselines).
 
   ctx_lr   logistic regression on the one-hot +-2 nt around the centre (measures the assay-context artifact)
   kmer_lr  logistic regression on 1/2/3-mer frequencies of the whole 1001 nt window + one-hot +-10 nt
@@ -8,9 +8,9 @@
   transrnam TransRNAm (Wang et al. 2023) as notebook 04, at its native 601 nt (v3 had to use 501): same Word2Vec,
             6-head self-attention, mean pool, Linear 512 + CNN, Adam 1e-4, ExponentialLR 0.95, batch 64, 10 epochs
 
-Training rows = the positives and negatives of the context-matched pairs of panrm_train.py, after the same dedup (the
-keep masks are read from PanRM's dedup cache of this fold). Validation (capped) and test rows are identical too, and the
-predictions carry the homolog_other flag, so summarize.py treats these runs like PanRM runs.
+Training rows = the positives and negatives of the context-matched pairs of hirm_train.py, after the same dedup (the
+keep masks are read from HiRM's dedup cache of this fold). Validation (capped) and test rows are identical too, and the
+predictions carry the homolog_other flag, so summarize.py treats these runs like HiRM runs.
 
 usage: python baselines.py --data prep --out runs/E3 --fold 0 --dedup_cache runs/E1/dedup_cnnbilstm_all_pair_f0_88ds.pt \
          --homolog runs/E1/homolog_f0.parquet [--models ctx_lr,kmer_lr,cnn]
@@ -37,7 +37,7 @@ p.add_argument("--fold", type=int, required=True, help="validation fold 0..4; -1
 p.add_argument("--fold0_dir", default="", help="with --fold -1: dir holding <model>_f0/results.csv, source of each dataset's epochs and threshold")
 p.add_argument("--oof_dir", default="", help="with --fold -1: dir holding <model>/{oof_thresholds,best_epochs}.csv written by cv.py over this\n"
                                              "model's per-fold runs. Preferred over --fold0_dir: it gives the baselines the SAME\n"
-                                             "pooled out-of-fold epoch and threshold estimate that PanRM's 80 % runs get, instead of\n"
+                                             "pooled out-of-fold epoch and threshold estimate that HiRM's 80 % runs get, instead of\n"
                                              "a single fold-0 validation split, so the comparison table is symmetric.")
 p.add_argument("--dedup_cache", required=True)
 p.add_argument("--homolog", default="", help="per-row conserved flags (block split only; the homology split carries them in meta)")
@@ -57,7 +57,7 @@ def log(msg):
     print(f"[{(time.time() - T0) / 60:7.1f} min] {msg}", flush=True)
 
 
-# ---- data: same helpers as panrm_train.py ------------------------------------------------------------------------
+# ---- data: same helpers as hirm_train.py ------------------------------------------------------------------------
 DATA = Path(args.data)
 X = np.load(DATA / "seq_1001.npy", mmap_mode="r")
 L = X.shape[1]
@@ -398,7 +398,7 @@ for name in args.models.split(","):
         thr = float(ref.threshold.get(d, 0.5)) if ref is not None else best_threshold(yva, pva)
         hom = te.conserved.values.astype(bool) if HAS_CONSERVED else te.row.map(HOM).fillna(False).astype(bool).values
         pd.DataFrame(dict(row=te.row.values, label=yte, prob=pte.astype(np.float32), homolog_other=hom)).to_parquet(out / f"pred_{d}.parquet", index=False)
-        if len(yva):                           # this fold's held-out part: cv.py pools it over folds and seeds (same schema as panrm_train.py)
+        if len(yva):                           # this fold's held-out part: cv.py pools it over folds and seeds (same schema as hirm_train.py)
             pd.DataFrame(dict(row=va.row.values, label=yva.astype(np.int8),
                               prob=pva.astype(np.float32))).to_parquet(out / f"valpred_{d}.parquet", index=False)
         pos, neg = balance_1to1(te.assign(prob=pte))

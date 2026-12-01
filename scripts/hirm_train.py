@@ -1,4 +1,4 @@
-"""PanRM on SubRNAMod (1001 nt), one fold of K-fold per call. Port of notebooks/07_shared_cnn_bilstm.ipynb.
+"""HiRM on SubRNAMod (1001 nt), one fold of K-fold per call. Port of notebooks/07_shared_cnn_bilstm.ipynb.
 
 Same model, loss, sharing and cross-dataset dedup as 07; what changes is the data side:
   * data = prepare.py output: seq_1001.npy (memmap) + meta.parquet with part (-1 test, 0..4 fold) and pairID;
@@ -9,7 +9,7 @@ Same model, loss, sharing and cross-dataset dedup as 07; what changes is the dat
     test positives (--dedup_self, default on), because SubRNAMod has no homology-controlled split;
   * a checkpoint after every epoch, so a killed job resumes; a finished run (results.csv present) is skipped.
 
-usage: python panrm_train.py --data /work/panrm/prep --out /work/panrm/runs --fold 0 --seed 0 [--share all|none]
+usage: python hirm_train.py --data /work/panrm/prep --out /work/panrm/runs --fold 0 --seed 0 [--share all|none]
 """
 import argparse
 import copy
@@ -236,7 +236,7 @@ ENCODERS = dict(
     pairnet=dict(embed_dim=128, conv_kernels=(3, 7, 11), layers=2, heads=4, ff_dim=256, dropout=0.1, lr=3e-4),
     gatednet=dict(embed_dim=96, motif_kernels=(7, 7, 7), context_kernel=3, context_dilations=(1, 2, 4, 8, 16, 32),
                   branches="both", gate=True, dropout=0.1, lr=1e-3),
-    rnafm=dict(embed_dim=128, feat_dim=1280, dropout=0.3, lr=1e-3),       # PanRM head on frozen RNA-FM features
+    rnafm=dict(embed_dim=128, feat_dim=1280, dropout=0.3, lr=1e-3),       # HiRM head on frozen RNA-FM features
     rnafm_ft=dict(embed_dim=128, feat_dim=1280, dropout=0.3, lr=1e-3),    # the same head on RNA-FM fine-tuned from its weights
     splicebert_ft=dict(embed_dim=128, feat_dim=1024, dropout=0.3, lr=1e-3),  # the same head on SpliceBERT / HyenaDNA fine-tuned
     hyenadna_ft=dict(embed_dim=128, feat_dim=768, dropout=0.3, lr=1e-3),
@@ -279,7 +279,7 @@ NAME = f"{BASE}_f{FOLDTAG}_s{args.seed}"
 # their own marker, so `--tag no_ctx_match` lands in `hirm2_all_pair_noctx_no_ctx_match_f2_s0`, not in
 # `hirm2_all_pair_no_ctx_match_f2_s0`. That guess cost three ablation arms their aggregation on 2026-11-05 (the
 # training was fine; only cv.py could not find it) and was about to cost five hold-out runs the same. Generators
-# ask for the name instead:  D=$(python scripts/panrm_train.py <the same flags> --print_name)
+# ask for the name instead:  D=$(python scripts/hirm_train.py <the same flags> --print_name)
 if args.print_name:
     print(NAME)
     raise SystemExit(0)
@@ -1179,7 +1179,7 @@ class GatedNet(nn.Module):
 
 
 class RnaFmHead(nn.Module):
-    """PanRM's readout on frozen RNA-FM features (centre state + mean, 1280): projection, dataset / species /
+    """HiRM's readout on frozen RNA-FM features (centre state + mean, 1280): projection, dataset / species /
     modification embeddings, MLP, per-dataset linear head: SharedCNNBiLSTM from its pooled vector on."""
 
     def __init__(self, cfg, n_datasets):
@@ -1393,7 +1393,7 @@ def trimer(x, length):
 
 class CnnBase(nn.Module):
     """The DeepM6ASeq-style two-layer CNN that `baselines.py --models cnn` trains as 88 independent models, with
-    PanRM's sharing instead of its single output unit: embedding 16 (N as padding), Conv1d 256 k=10 and Conv1d 128
+    HiRM's sharing instead of its single output unit: embedding 16 (N as padding), Conv1d 256 k=10 and Conv1d 128
     k=5 each with BatchNorm, ReLU and dropout, then max and mean over positions -- byte for byte the layers of
     `CNNBaseline`, only `nn.Linear(64, 1)` becomes one unit per dataset. Registered as `cnnbase`, not `cnn`, so its
     runs and its cv directory cannot collide with the baselines.py row of the same architecture."""
@@ -1417,8 +1417,8 @@ class CnnBase(nn.Module):
 
 
 class MultiRM(nn.Module):
-    """MultiRM (Song et al. 2021) with PanRM's sharing instead of its own output layer: baselines.py runs this encoder
-    as 88 independent binary models, which confounds the encoder with the regime, because PanRM's headline result IS
+    """MultiRM (Song et al. 2021) with HiRM's sharing instead of its own output layer: baselines.py runs this encoder
+    as 88 independent binary models, which confounds the encoder with the regime, because HiRM's headline result IS
     the sharing. Frozen 3-mer Word2Vec, BiLSTM 256 and Bahdanau attention are unchanged and the 51 nt window is
     theirs; only the single output unit becomes one unit per dataset, picked by the dataset index, exactly as EvoRMD
     does. The paper's own 12-way multi-label head cannot be used here: a SubRNAMod row comes from one
@@ -1443,7 +1443,7 @@ class MultiRM(nn.Module):
 
 
 class TransRNAm(nn.Module):
-    """TransRNAm (Wang et al. 2023) with PanRM's sharing, as MultiRM above: the same frozen Word2Vec, sinusoidal
+    """TransRNAm (Wang et al. 2023) with HiRM's sharing, as MultiRM above: the same frozen Word2Vec, sinusoidal
     positions, 6-head self-attention, mean pool, Linear 512 and the CNN branch, at its native 601 nt; one output unit
     per dataset instead of one. The double LayerNorm is theirs."""
 

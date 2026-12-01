@@ -1,6 +1,6 @@
 """Inference throughput (1,001-nt windows scored per second) of HiRM at every width and of the foundation-model encoders,
 for the speed-vs-accuracy figure. Same conditions for all: one GPU, bf16 autocast, real windows from prep_h already on
-the GPU, timing from uint8 windows to the encoder output (tokenisation included; the PanRM/HiRM head on top of a
+the GPU, timing from uint8 windows to the encoder output (tokenisation included; the HiRM/HiRM head on top of a
 foundation model costs < 0.1 % and is left out). Largest throughput over batch sizes 64-1024; OOM sizes skipped.
 
     python bench_speed.py MODEL [MODEL ...]    # hirm_n hirm_s hirm_m hirm_l hirm_x hirm_xl rnafm evormd splicebert hyenadna dnabert2 ntv3

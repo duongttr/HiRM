@@ -199,7 +199,7 @@ annotation-only AUROC above 0.99 (`Ntab_TN90__D`, `ASM584v2__D`, `hg38__m2,2G`, 
 
 ## Which feature does which modification use
 
-`panrm_train.py --annot_perm DIR` shuffles one annotation column among the test rows of one pair, keeping its
+`hirm_train.py --annot_perm DIR` shuffles one annotation column among the test rows of one pair, keeping its
 marginal distribution, and measures what that pair's AUPRC loses. It costs almost nothing, because the two
 branches are concatenated and never interact before the head: the sequence encoder runs **once** per pair and
 only `annot()` + `score()` are re-run per permutation, so all 88 x 41 permutations take 40 seconds. That is a

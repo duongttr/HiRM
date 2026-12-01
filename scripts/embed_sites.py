@@ -1,6 +1,6 @@
 """UMAP of the model's own representation of every modified test site, cached for figure 4e.
 
-`panrm_train.py --dump_embed` wrote `runs_h/P/final/embed_test.parquet`: the 256-d vector `HiRM2.embed`
+`hirm_train.py --dump_embed` wrote `runs_h/P/final/embed_test.parquet`: the 256-d vector `HiRM2.embed`
 hands the head, for all 20,359 held-out rows of the final model, with the pair and the label beside it.
 This script embeds the MODIFIED ones -- 7,832 rows over all 88 species-modification pairs -- and writes the
 coordinates, so the figure never runs UMAP at render time.

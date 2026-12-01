@@ -1,4 +1,4 @@
-"""Load a trained HiRM (model.pt from panrm_train.py), print its architecture module by module, trace one batch
+"""Load a trained HiRM (model.pt from hirm_train.py), print its architecture module by module, trace one batch
 through it, check its probabilities against the run's saved test predictions, and time inference.
 
 usage: python hirm_infer.py --model runs_h/E14/cnnbilstm_all_pair_hier_temp06_ffull_s0 --data prep_h --out runs_h/arch

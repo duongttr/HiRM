@@ -1,5 +1,5 @@
 """Professor question 15: which human / mouse m6A test positives come from a single-nucleotide assay and which
-were placed inside a peak (position from motif). Writes the group file for `panrm_train.py --ism_groups`.
+were placed inside a peak (position from motif). Writes the group file for `hirm_train.py --ism_groups`.
 
 The split is the one of manuscript/attachments/Q15_m6A_by_resolution (scripts/build_professor_attachments.py):
 a positive is "single-nucleotide" if any of its techniques is in SNT; DRACH is read off the stored 1001-nt

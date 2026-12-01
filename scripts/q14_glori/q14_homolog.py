@@ -1,6 +1,6 @@
 """Q14 exclusion (b): min Hamming distance of each candidate's 41-nt core to every m6A training/validation row of
 prep_h (all species, positives and negatives; fold 2 = partitions 0-4, i.e. everything but the test partition -1).
-Same arithmetic as panrm_train.py's dedup (one-hot cores, N matches nothing, fp16 matmul, 41 - max matches).
+Same arithmetic as hirm_train.py's dedup (one-hot cores, N matches nothing, fp16 matmul, 41 - max matches).
 Writes candidates.parquet columns mm_hg38 and mm_other (min mismatches to human / other-species rows).
 
 usage: python -I q14_homolog.py          (GPU)

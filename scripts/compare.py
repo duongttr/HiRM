@@ -1,4 +1,4 @@
-"""One comparison table over the experiments of a runs directory (single fold), PanRM-BiLSTM (E1) as the reference.
+"""One comparison table over the experiments of a runs directory (single fold), HiRM-BiLSTM (E1) as the reference.
 
 usage: python compare.py RUNS_DIR [--fold 0]   (writes RUNS_DIR/comparison_f<fold>.csv and comparison_per_dataset_f<fold>.csv)
 
@@ -18,9 +18,9 @@ p.add_argument("--fold", default="0", help="0..4, or full for the all-folds mode
 a = p.parse_args()
 R = Path(a.runs)
 REF = f"cnnbilstm_all_pair_f{a.fold}_s0"
-LABEL = {f"cnnbilstm_all_pair_f{a.fold}_s0": "PanRM-BiLSTM (E1)", f"pairnet_all_pair_f{a.fold}_s0": "PanRM-Transformer (E4)",
-         f"gatednet_all_pair_f{a.fold}_s0": "PanRM-Gated (E4)", f"cnnbilstm_none_pair_f{a.fold}_s0": "CNN-BiLSTM per dataset (E2)",
-         f"cnn_f{a.fold}": "CNN baseline (E3)", f"rnafm_all_pair_f{a.fold}_s0": "RNA-FM frozen + PanRM head (E8)", f"rnafm_ft_all_pair_f{a.fold}_s0": "RNA-FM fine-tuned + PanRM head (E9)", f"cnnbilstm_all_pair_kd_f{a.fold}_s0": "PanRM-BiLSTM + per-dataset FM teacher (E11)", f"cnnbilstm_all_pair_hier_f{a.fold}_s0": "PanRM-BiLSTM, hierarchical head (E12)", f"splicebert_all_pair_f{a.fold}_s0": "SpliceBERT frozen + PanRM head (E10)", f"hyenadna_all_pair_f{a.fold}_s0": "HyenaDNA frozen + PanRM head (E10)", f"dnabert2_all_pair_f{a.fold}_s0": "DNABERT-2 frozen + PanRM head (E10)", f"ntv3_all_pair_f{a.fold}_s0": "NTv3 frozen + PanRM head (E10)", f"multirm_f{a.fold}": "MultiRM (E7)", f"transrnam_f{a.fold}": "TransRNAm (E7)", f"kmer_lr_f{a.fold}": "k-mer LR (E3)", f"ctx_lr_f{a.fold}": "+-2 context LR (E3)"}
+LABEL = {f"cnnbilstm_all_pair_f{a.fold}_s0": "HiRM-BiLSTM (E1)", f"pairnet_all_pair_f{a.fold}_s0": "HiRM-Transformer (E4)",
+         f"gatednet_all_pair_f{a.fold}_s0": "HiRM-Gated (E4)", f"cnnbilstm_none_pair_f{a.fold}_s0": "CNN-BiLSTM per dataset (E2)",
+         f"cnn_f{a.fold}": "CNN baseline (E3)", f"rnafm_all_pair_f{a.fold}_s0": "RNA-FM frozen + HiRM head (E8)", f"rnafm_ft_all_pair_f{a.fold}_s0": "RNA-FM fine-tuned + HiRM head (E9)", f"cnnbilstm_all_pair_kd_f{a.fold}_s0": "HiRM-BiLSTM + per-dataset FM teacher (E11)", f"cnnbilstm_all_pair_hier_f{a.fold}_s0": "HiRM-BiLSTM, hierarchical head (E12)", f"splicebert_all_pair_f{a.fold}_s0": "SpliceBERT frozen + HiRM head (E10)", f"hyenadna_all_pair_f{a.fold}_s0": "HyenaDNA frozen + HiRM head (E10)", f"dnabert2_all_pair_f{a.fold}_s0": "DNABERT-2 frozen + HiRM head (E10)", f"ntv3_all_pair_f{a.fold}_s0": "NTv3 frozen + HiRM head (E10)", f"multirm_f{a.fold}": "MultiRM (E7)", f"transrnam_f{a.fold}": "TransRNAm (E7)", f"kmer_lr_f{a.fold}": "k-mer LR (E3)", f"ctx_lr_f{a.fold}": "+-2 context LR (E3)"}
 
 frames = []
 for f in sorted(R.glob(f"E*/*/results.csv")):
@@ -39,7 +39,7 @@ for name in piv["test_auroc"].columns:
     row = dict(model=name, datasets=int(x.notna().sum()), **{m: round(piv[m][name].mean(), 4) for m in piv})
     if name != ref:
         both = piv["test_auroc"][[ref, name]].dropna()
-        row["PanRM_wins"] = f"{int((both[ref] > both[name]).sum())}/{len(both)}"
+        row["HiRM_wins"] = f"{int((both[ref] > both[name]).sum())}/{len(both)}"
         row["wilcoxon_p"] = float(wilcoxon(both[ref], both[name]).pvalue) if len(both) > 5 else np.nan
     rows.append(row)
 out = pd.DataFrame(rows).sort_values("test_auroc", ascending=False)

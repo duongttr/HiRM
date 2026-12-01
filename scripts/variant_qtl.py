@@ -13,7 +13,7 @@ Design, fixed before any score was looked at:
   reference  the stored 1001 nt window of the site, from prep_h/seq_1001.npy, the same sequence the model was
              trained on. The base at the SNP's position must equal the QTL's REF allele (complemented on the minus
              strand); a mismatch means a build or coordinate disagreement and the pair is dropped and counted.
-  score      delta = logit(ALT window) - logit(REF window), by panrm_train.py --score_seqs on the final HiRM-S.
+  score      delta = logit(ALT window) - logit(REF window), by hirm_train.py --score_seqs on the final HiRM-S.
   test       per SNP (and tissue): the sign of the summed delta over its sites against the sign of `Slope`;
              binomial test against 0.5. Stratified by |delta|, because LD puts many non-causal SNPs in a peak's
              QTL list and the model can only speak for the ones that change the sequence it reads.

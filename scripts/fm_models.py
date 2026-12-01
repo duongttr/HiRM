@@ -1,4 +1,4 @@
-"""Frozen DNA / RNA foundation models as PanRM encoders: one adapter per model, same interface as rnafm.py.
+"""Frozen DNA / RNA foundation models as HiRM encoders: one adapter per model, same interface as rnafm.py.
 
 Each adapter maps our uint8 windows (B, 1001; A C G T N = 0..4) to the model's tokens, returns one feature vector per
 window (the hidden state at the centre nucleotide + the mean over the window, as for RNA-FM), and runs a masked- or

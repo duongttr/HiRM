@@ -7,7 +7,7 @@ of the +-25 nt positions it mutates, this computes
   paired    whether that position is paired in the MFE structure of the unmutated window
   dmfe      mean over the three substitutions of  MFE(mutant) - MFE(original),  in kcal/mol
 
-`dmfe` is averaged over the same three substitutions, in the same way, as `panrm_train.py --ism` averages
+`dmfe` is averaged over the same three substitutions, in the same way, as `hirm_train.py --ism` averages
 the logit change, so the two columns are the same experiment measured two ways: what the mutation costs the
 fold, and what it costs the prediction.
 

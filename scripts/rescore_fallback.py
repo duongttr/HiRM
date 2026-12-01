@@ -30,7 +30,7 @@ DS_SP = torch.tensor([SPECIES.index(d.split("__")[0]) for d in DATASETS], device
 DS_MOD = torch.tensor([MODS.index(d.split("__")[1]) for d in DATASETS], device=DEVICE)
 
 
-class SharedCNNBiLSTM(nn.Module):                    # panrm_train.py's encoder, to load its weights
+class SharedCNNBiLSTM(nn.Module):                    # hirm_train.py's encoder, to load its weights
     def __init__(self, cfg, n):
         super().__init__()
         d = cfg["embed_dim"]

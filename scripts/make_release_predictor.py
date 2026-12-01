@@ -1,11 +1,11 @@
 """Generate and verify a standalone inference script for the RELEASED HiRM weights.
 
 Round-2 question 6: the released `scripts/hirm_infer.py` builds the earlier CNN+BiLSTM model and cannot load the
-released Bi-S4D weights (it raises TypeError while constructing the model). `panrm_train.py --score_seqs` can
+released Bi-S4D weights (it raises TypeError while constructing the model). `hirm_train.py --score_seqs` can
 score, but it first loads the whole benchmark, so it is useless to anyone who has only the weights.
 
 This writes `hirm_predict.py`: one file that needs nothing but torch/numpy/pandas and a .pt. The architecture is
-not re-implemented -- the class definitions are lifted VERBATIM out of panrm_train.py with `ast`, so the released
+not re-implemented -- the class definitions are lifted VERBATIM out of hirm_train.py with `ast`, so the released
 predictor cannot drift from the trained model. The four values those classes read from module scope (MODS,
 SPECIES, DS_MOD, DS_SP, plus the two annotation-normalisation arrays that only size a buffer) are rebuilt from
 what the checkpoint already carries. The result is then checked against the run's own saved probabilities.
@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "scripts/panrm_train.py"
+SRC = ROOT / "scripts/hirm_train.py"
 OUT = ROOT / "manuscript/attachments/R6_release/hirm_predict.py"
 WEIGHTS = ROOT / "manuscript/attachments/Q16_release/weights"
 NEEDED = ["S4DConv", "BiMamba", "SSMBlock", "HiRM2"]
@@ -44,7 +44,7 @@ same row order (`--features`). For sequence alone, use the HiRM-S weights.
 The model reads the central `window` nucleotides (201 in the released configuration); longer sequences are
 cropped to that centre, exactly as in training.
 
-The class definitions below are copied verbatim from scripts/panrm_train.py by scripts/make_release_predictor.py;
+The class definitions below are copied verbatim from scripts/hirm_train.py by scripts/make_release_predictor.py;
 do not edit them here. Generated for the weights shipped with this paper and checked against the saved test
 probabilities (see hirm_predict_verification.csv).
 """

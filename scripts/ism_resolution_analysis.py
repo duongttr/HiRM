@@ -2,7 +2,7 @@
 a single-nucleotide assay, and on those of them that do not carry DRACH?
 
 Reads the npz written by
-    panrm_train.py --out runs_h/P/final ... --no_dedup --ism runs_h/P/ism_resolution --ism_groups groups.parquet
+    hirm_train.py --out runs_h/P/final ... --no_dedup --ism runs_h/P/ism_resolution --ism_groups groups.parquet
 (one sweep per pair x group, same rule as the published logo: the first 400 called test positives, +-25 nt, effect =
 logit(original) - mean logit(three mutants)), and writes to manuscript/attachments/Q15_m6A_by_resolution/:
 

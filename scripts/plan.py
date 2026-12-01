@@ -12,7 +12,7 @@ GPU workers may share):
   final     the kept configuration on all five folds (80 %%), one run per seed, with the epoch count and the
             thresholds that cv.py derived from the confirm runs; then cv.py over everything.
   ablation  one arm per switched-off component, 5 folds x --seeds_abl, scored out-of-fold (test stays untouched).
-  baselines the comparison methods on exactly PanRM's grid: 5 folds x --seeds_confirm per fold, cv.py pools those
+  baselines the comparison methods on exactly HiRM's grid: 5 folds x --seeds_confirm per fold, cv.py pools those
             held-out predictions into one out-of-fold epoch count and threshold per dataset, then --seeds runs of the
             80 %% model use them and cv.py --full writes the same summary as runs_h/P/cv_final. (This replaces an
             earlier design that compared on the 80 %% model alone because the foundation-model feature stores only
@@ -49,7 +49,7 @@ a = ap.parse_args()
 Q, R, ST = Path(a.queue), Path(a.runs), Path(a.study)
 Q.mkdir(parents=True, exist_ok=True)
 PY_ = "$PY"                                       # work.sh exports the interpreter
-TRAIN = f"{PY_} -u scripts/panrm_train.py --data {a.data}"
+TRAIN = f"{PY_} -u scripts/hirm_train.py --data {a.data}"
 DEDUP = "runs_h/E1/dedup_cnnbilstm_all_pair_f{fold}_88ds.pt"
 BLOCKS = dict(arch=(40, 2), optim=(30, 2), head=(24, 2), data=(12, 2))      # (total trials, trials per queue line)
 # data has 12 trials, not 20: the dedup threshold left the search space (it is the leakage control, not a
@@ -245,11 +245,11 @@ if a.stage == "ablation":
 
 
 # ---- holdout: can the shared trunk reach a species it never saw? ----------------------------------------------------
-# panrm_train.py already implements this: --holdout_species drops those datasets from the trained heads, then scores
+# hirm_train.py already implements this: --holdout_species drops those datasets from the trained heads, then scores
 # them with the species embedding zeroed, so the prediction comes from the encoder and the modification head alone
 # (the "_xmod" rows of results.csv). The dedup cache is reused: the 41 nt cores and the mismatch threshold do not
 # change, so the mask of every dataset that is still trained is identical. A held-out dataset builds no pairs at all,
-# which is why panrm_train.py skips it in the cache's length check rather than rejecting the whole cache.
+# which is why hirm_train.py skips it in the cache's length check rather than rejecting the whole cache.
 if a.stage == "holdout":
     choice = json.loads((Q / "final_choice.json").read_text())
     base = json.loads((Q / "confirm_arms.json").read_text())[choice["picked"]]
@@ -267,12 +267,12 @@ if a.stage == "holdout":
 
 # ---- baselines: the comparison table, 80 %% models scored once on the test part ----------------------------------------
 # table row -> the encoder, a precomputed-feature directory ("" = raw sequence), the method's own published
-# hyper-parameters, and its sharing regime. "all" is PanRM's regime (one shared trunk, one output unit per dataset);
+# hyper-parameters, and its sharing regime. "all" is HiRM's regime (one shared trunk, one output unit per dataset);
 # "none" trains 88 independent models, which is how most of these methods publish. Both regimes appear where the
 # comparison needs them: the ablation measured the **regime itself** at 0.14 macro AUPRC, seven times every
 # architectural component put together, so a table that mixes regimes cannot separate the encoder from the sharing.
 # The earlier version of this dict listed only the five precomputed-feature encoders, which is why EvoRMD, RNA-ModX
-# and YModPred -- published methods already implemented as panrm_train.py encoders -- were missing from the stage
+# and YModPred -- published methods already implemented as hirm_train.py encoders -- were missing from the stage
 # altogether: they are neither a --features directory nor a baselines.py --models entry, so both enumerations
 # skipped them. EvoRMD has no "none" row because 88 independent RNA-FM models per run is not affordable.
 BASELINES = {
@@ -292,7 +292,7 @@ BASELINES = {
     "rnamodx_none":  dict(enc="rnamodx",   feats="", share="none", args="--window 101 --batch_pairs 500"),
     "ymodpred_none": dict(enc="ymodpred",  feats="", share="none", args="--window 601 --batch_pairs 128 --dropout 0.2"),
     # the user asked on 2026-10-29 for every method that *can* run both regimes to run both, cost no object, so the
-    # table is a full 2 x N and the sharing effect is measured per encoder instead of being read off PanRM alone.
+    # table is a full 2 x N and the sharing effect is measured per encoder instead of being read off HiRM alone.
     # Only ctx_lr and kmer_lr are left at one regime, and not for cost: their featuriser (baselines.py `features()`)
     # is parameter-free, so there is no learned representation to share. Their only parameters are the regression
     # coefficients, which already *are* the per-dataset head, so "shared" would mean one global coefficient vector,
@@ -318,17 +318,17 @@ BASELINES = {
 }
 
 if a.stage == "baselines":
-    # Every baseline gets the SAME treatment as PanRM's own 80 % model, so the comparison table is symmetric:
-    # per-fold runs (5 folds x 2 seeds, exactly PanRM's confirm grid) -> cv.py pools their held-out predictions into
+    # Every baseline gets the SAME treatment as HiRM's own 80 % model, so the comparison table is symmetric:
+    # per-fold runs (5 folds x 2 seeds, exactly HiRM's confirm grid) -> cv.py pools their held-out predictions into
     # one out-of-fold threshold and epoch per dataset -> the 80 % runs (3 seeds) use those, not a fold-0 split ->
     # cv.py again, with --full, writes the same cv_summary.csv / test_per_dataset.csv as runs_h/P/cv_final.
     # Each method's steps feed each other, so one method = ONE queue line that a single worker runs in order.
-    # What stays asymmetric and is disclosed in the paper: only PanRM was tuned (106 HPO trials); every baseline
+    # What stays asymmetric and is disclosed in the paper: only HiRM was tuned (106 HPO trials); every baseline
     # runs at its published configuration, which is the point of comparing against it.
     lines, cvroot = [], R / "baselines" / "cv"
     for row, b in BASELINES.items():
         enc, share = b["enc"], b["share"]
-        # --share is omitted for "all" because that is panrm_train.py's default, which keeps the five
+        # --share is omitted for "all" because that is hirm_train.py's default, which keeps the five
         # precomputed-feature lines byte-identical to the queue that is already running against this state directory
         feat_arg = (f" --features {b['feats']}" if b["feats"] else "") + (f" {b['args']}" if b["args"] else "") \
                    + ("" if share == "all" else f" --share {share}")

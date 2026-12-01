@@ -109,7 +109,7 @@ res = pd.read_csv(ROOT / "runs_h/P/final/hirm2_all_pair_final_f2_s0/results.csv"
 res = res[res.head_from == res.dataset]
 dd = res[["dataset", "train_pairs", "train_pairs_dropped", "train_pairs_dropped_self", "test_leak_pct", "test_leak_neg_pct"]].copy()
 # results.csv `train_pairs` is len(D[d]["pos_rows"]) -- the pairs BUILT, before the deduplication mask is applied
-# (panrm_train.py line ~1859; build_train() then subsets them by KEEP). Until 2026-12-01 this file called that
+# (hirm_train.py line ~1859; build_train() then subsets them by KEEP). Until 2026-12-01 this file called that
 # column "after_dedup" and invented a "before" of built+dropped, which overstated the training set by 220,188.
 dd["training_pairs_used"] = dd.train_pairs - dd.train_pairs_dropped
 dd = dd.rename(columns={"dataset": "pair", "train_pairs": "training_pairs_built",
@@ -127,7 +127,7 @@ pd.DataFrame([
                     ("Um", .084, .025), ("Y", .045, .010), ("ac4C", .027, .001), ("m1A", .084, .059), ("m1G", 0, 0),
                     ("m2,2G", .098, 0), ("m2G", .024, 0), ("m5C", .221, 0), ("m5U", 0, 0), ("m6A", .018, .001),
                     ("m7G", .016, 0)]]).to_csv(q / "residual_overlap_sample.csv", index=False)
-for s in ["homology_split.py", "panrm_train.py", "sensitivity.py"]:
+for s in ["homology_split.py", "hirm_train.py", "sensitivity.py"]:
     shutil.copy(ROOT / "scripts" / s, q / s)
 shutil.copy(ROOT / "prep_h/homology_report.json", q / "homology_report.json")
 readme(q, """
@@ -139,7 +139,7 @@ training homolog in another pair (the corrected Table S11 flag).
 test_positives_by_distance_bin.csv -- test positives per pair by mismatches to the nearest training-partition
 positive before deduplication (Table S14), with min/median/max distance.
 residual_overlap_sample.csv -- the sample-based checks of question 5.
-homology_split.py (grouping and partition), panrm_train.py (deduplication: function dedup()), sensitivity.py
+homology_split.py (grouping and partition), hirm_train.py (deduplication: function dedup()), sensitivity.py
 (distance bins); homology_report.json (merges, refused merges, group counts).
 """)
 q4 = d("Q04_human_m6A_walkthrough")
@@ -307,7 +307,7 @@ AUROC within 5-mer.
 
 The ISM files below are NOT rebuilt by this script; they come from
   scripts/ism_resolution_groups.py   (which test positives are single-nucleotide / peak-only / without DRACH)
-  runs_h/P/ism_resolution/run.sh     (panrm_train.py --ism --ism_groups on the final HiRM-S model, read-only)
+  runs_h/P/ism_resolution/run.sh     (hirm_train.py --ism --ism_groups on the final HiRM-S model, read-only)
   scripts/ism_resolution_analysis.py (the files here)
 Same rule as the published logo (Fig. 5b): the first 400 called test positives of each group, +-25 nt, effect =
 logit(original) - mean logit(the three single-base mutants); the centre A is never mutated.

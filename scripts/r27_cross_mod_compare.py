@@ -1,12 +1,12 @@
 """Professor round 2, question 7 (R27): does the shared model still beat the per-pair models once test positives
 that overlap ANOTHER modification's training data are removed?
 
-Deduplication in this project only ever compared the 41 nt core WITHIN one modification (panrm_train.py's dedup()
+Deduplication in this project only ever compared the 41 nt core WITHIN one modification (hirm_train.py's dedup()
 loops `for mod in MODS`). A test positive of, say, human A-to-I can therefore still have a near-copy among the
 TRAINING rows of human m5C, and the shared model saw that row while the per-pair model did not. That is exactly
 the asymmetry the professor asks about.
 
-`runs_h/P/cross_mod/cross_mod_overlap.parquet` (written by panrm_train.py --cross_mod_overlap) gives, for every
+`runs_h/P/cross_mod/cross_mod_overlap.parquet` (written by hirm_train.py --cross_mod_overlap) gives, for every
 test positive, `min_mm_other_mod` -- the smallest mismatch over the 41 nt core to a training POSITIVE of a pair
 with a different modification -- and `same_coord_other_mod`, whether the same genomic coordinate carries a
 training row (positive OR negative) of another modification. A positive is dropped when either applies.

@@ -1,4 +1,4 @@
-"""Tables for the paper from one or more runs of panrm_train.py.
+"""Tables for the paper from one or more runs of hirm_train.py.
 
 usage: python summarize.py RUN_DIR [RUN_DIR ...]   (writes summary_*.csv next to one run, or to kfold_<base>/ for several)
 

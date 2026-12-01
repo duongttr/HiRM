@@ -1,4 +1,4 @@
-"""Run panrm_train.py --score_cross on a finished run, its flags rebuilt from that run's own config.json.
+"""Run hirm_train.py --score_cross on a finished run, its flags rebuilt from that run's own config.json.
 
 The cross-modification specificity test of supplementary S3d: every sampled test positive is scored through the
 head of every pair of another modification. The flags come from config.json rather than being retyped, so the
@@ -21,7 +21,7 @@ SKIP = {"name", "base", "holdout", "datasets", "ism", "ism_datasets", "bench_spe
 
 def argv(run):
     c = json.load(open(ROOT / run / "config.json"))
-    src = (ROOT / "scripts/panrm_train.py").read_text()
+    src = (ROOT / "scripts/hirm_train.py").read_text()
     opts = set(re.findall(r'add_argument\("--([a-z0-9_]+)"', src)) | set(re.findall(r'\("([a-z0-9_]+)", (?:int|float)\)', src))
     out = []
     for k, v in c.items():
@@ -36,6 +36,6 @@ def argv(run):
 
 if __name__ == "__main__":
     run, n = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "200")
-    cmd = [PY, "scripts/panrm_train.py", *argv(run), "--no_dedup", "--score_cross", n]
+    cmd = [PY, "scripts/hirm_train.py", *argv(run), "--no_dedup", "--score_cross", n]
     print(" ".join(cmd), flush=True)
     sys.exit(subprocess.call(cmd, cwd=ROOT))

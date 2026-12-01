@@ -1,11 +1,11 @@
-"""Per-dataset teachers for distilling frozen foundation models into PanRM-BiLSTM, with out-of-fold teacher logits.
+"""Per-dataset teachers for distilling frozen foundation models into HiRM-BiLSTM, with out-of-fold teacher logits.
 
 1. Teacher choice (fold-0 validation only, the test part is never read): for every dataset, the frozen foundation-model
    head (E8 RNA-FM, E10 SpliceBERT / HyenaDNA / NTv3 / DNABERT-2) with the highest validation AUPRC teaches it if that
-   AUPRC beats PanRM-BiLSTM's (E1) by more than --margin; otherwise the dataset has no teacher. The validation rows are
+   AUPRC beats HiRM-BiLSTM's (E1) by more than --margin; otherwise the dataset has no teacher. The validation rows are
    the same for all of them (same fold, same 20000-row cap).
 2. Out-of-fold logits: a teacher never scores rows it was trained on. The training parts (1..4 for --fold 0, 0..4 for
-   --fold -1) are cross-fitted: for each part k the teacher's head (PanRM readout on its frozen features, pair loss,
+   --fold -1) are cross-fitted: for each part k the teacher's head (HiRM readout on its frozen features, pair loss,
    shared over all datasets) is trained on the other parts for its fold-0 best epoch count, then scores the pair members
    of part k of the datasets it teaches. Pairs and dedup masks are exactly the student's.
 
@@ -50,7 +50,7 @@ def log(msg):
 
 # ---- 1. teacher choice on fold-0 validation -------------------------------------------------------------------------
 e1 = pd.read_csv(RUNS / "E1/cnnbilstm_all_pair_f0_s0/results.csv").set_index("dataset")
-val = {"PanRM-BiLSTM": e1.val_auprc}
+val = {"HiRM-BiLSTM": e1.val_auprc}
 epochs = {}
 for fm in args.fms.split(","):
     f = RUNS / EXP[fm] / f"{fm}_all_pair_f0_s0/results.csv"
@@ -58,11 +58,11 @@ for fm in args.fms.split(","):
         r = pd.read_csv(f).set_index("dataset")
         val[fm], epochs[fm] = r.val_auprc, int(r.best_epoch.iloc[0])
 V = pd.DataFrame(val)
-fms = [c for c in V.columns if c != "PanRM-BiLSTM"]
+fms = [c for c in V.columns if c != "HiRM-BiLSTM"]
 best = V[fms].idxmax(axis=1)
-gain = V[fms].max(axis=1) - V["PanRM-BiLSTM"]
+gain = V[fms].max(axis=1) - V["HiRM-BiLSTM"]
 choice = pd.DataFrame(dict(teacher=best.where(gain > args.margin), teacher_val_auprc=V[fms].max(axis=1),
-                           panrm_val_auprc=V["PanRM-BiLSTM"], gain=gain)).round(4)
+                           panrm_val_auprc=V["HiRM-BiLSTM"], gain=gain)).round(4)
 choice.to_csv(OUT / "teacher_choice.csv")
 log(f"teachers: {choice.teacher.value_counts().to_dict()}, no teacher: {int(choice.teacher.isna().sum())} datasets")
 
@@ -84,7 +84,7 @@ def ctx_score(neg_ctx, pos_ctx):
     return ((((neg_ctx[:, None] // DIGITS) % 5) == ((pos_ctx[:, None] // DIGITS) % 5)) * CTX_W).sum(1)
 
 
-def make_pairs(g):                                   # identical to panrm_train.py (1:1 context-matched)
+def make_pairs(g):                                   # identical to hirm_train.py (1:1 context-matched)
     pos, neg = g[g.label == 1], g[g.label == 0]
     neg = neg[neg.pairID >= 0].sample(frac=1.0, random_state=0) if len(neg) else neg
     neg_all = g[g.label == 0]

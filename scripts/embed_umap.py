@@ -2,7 +2,7 @@
 
 The three are the best methods by test AUPRC whose representation can be read without training anything new:
 
-  HiRM         the 256-d vector `HiRM2.embed` hands the head, dumped by `panrm_train.py --dump_embed`
+  HiRM         the 256-d vector `HiRM2.embed` hands the head, dumped by `hirm_train.py --dump_embed`
   SpliceBERT   the frozen 512-d feature the head sits on, from prep_h/splicebert
   RNA-FM       the frozen 1280-d feature, from prep_h/rnafm
 

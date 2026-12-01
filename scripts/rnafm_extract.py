@@ -1,8 +1,8 @@
-"""Frozen foundation-model features (RNA-FM by default, or any fm_models.py adapter via --model) for every row the PanRM-RNAFM runs read (fold 0 and all-folds training pairs, fold 0's capped
+"""Frozen foundation-model features (RNA-FM by default, or any fm_models.py adapter via --model) for every row the HiRM-RNAFM runs read (fold 0 and all-folds training pairs, fold 0's capped
 validation rows, the test part), written once so the head trains without running the 100M-parameter encoder.
 
 Per row: the RNA-FM hidden state at the centre nucleotide (640) and its mean over the 1001 nucleotides (640), float16.
-The row selection repeats panrm_train.py's pairing and validation cap exactly (same helpers, same seeds).
+The row selection repeats hirm_train.py's pairing and validation cap exactly (same helpers, same seeds).
 
 Outputs OUT/feats.npy (float16 [n, 1280]), OUT/rowmap.npy (int32 [rows of meta], -1 = not extracted), OUT/done.txt.
 Resumable: chunks already written are skipped.
@@ -37,7 +37,7 @@ def log(msg):
     print(f"[{(time.time() - T0) / 60:7.1f} min] {msg}", flush=True)
 
 
-# ---- row selection: the same helpers as panrm_train.py -----------------------------------------------------------
+# ---- row selection: the same helpers as hirm_train.py -----------------------------------------------------------
 CTX_W = np.array([1, 2, 1, 2, 1])
 DIGITS = np.array([625, 125, 25, 5, 1])
 
