@@ -10,7 +10,7 @@ predictor cannot drift from the trained model. The four values those classes rea
 SPECIES, DS_MOD, DS_SP, plus the two annotation-normalisation arrays that only size a buffer) are rebuilt from
 what the checkpoint already carries. The result is then checked against the run's own saved probabilities.
 
-usage: venvs/panrm/bin/python -I scripts/make_release_predictor.py
+usage: python -I scripts/make_release_predictor.py
 """
 import ast
 import sys

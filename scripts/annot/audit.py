@@ -32,7 +32,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from annot_features import NAMES, IDX, COLS, build as build_features   # noqa: E402
 
-PREP = Path("/CBBL/home/duongtt/rm_project/panrm/prep_h")
+PREP = Path("/path/to/HiRM/prep_h")
 ANNOT = PREP / "annot"
 MERGE = {"A-I": "I"}
 

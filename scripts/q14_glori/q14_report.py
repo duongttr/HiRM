@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 
-P = Path("/CBBL/home/duongtt/rm_project/panrm")
+P = Path("/path/to/HiRM")
 W = Path(os.environ.get("Q14_W", P / "runs_h/q14_glori"))
 DEST = Path(os.environ.get("Q14_DEST", P / "manuscript/attachments/Q14_glori_independent_test"))
 
@@ -106,7 +106,7 @@ CAVEATS
   * Negatives are converted A's, but A's in regions GLORI covers poorly are absent from both classes.
   * After exclusion the positives are the GLORI sites NOT already in the databases, a harder subset than GLORI
     as a whole (most GLORI sites were already training positives through other assays).
-Code: panrm/scripts/q14_glori/ (run_q14.sbatch, setup_glori_tools.sh, q14_sites.py, q14_homolog.py, q14_eval.py,
+Code: scripts/q14_glori/ (run_q14.sbatch, setup_glori_tools.sh, q14_sites.py, q14_homolog.py, q14_eval.py,
 stage_eval.sh, q14_report.py).
 """
     (DEST / "README.txt").write_text(txt)

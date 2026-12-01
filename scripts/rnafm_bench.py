@@ -4,7 +4,7 @@ t0 = time.time()
 tok = RnaTokenizer.from_pretrained("multimolecule/rnafm")
 model = RnaFmModel.from_pretrained("multimolecule/rnafm").eval().cuda().half()
 print("loaded in %.0fs, params %.1fM, max_position %s" % (time.time() - t0, sum(p.numel() for p in model.parameters()) / 1e6, model.config.max_position_embeddings))
-X = np.load("/work/panrm/prep_h/seq_1001.npy", mmap_mode="r")
+X = np.load("/path/to/HiRM/prep_h/seq_1001.npy", mmap_mode="r")
 rows = np.sort(np.random.default_rng(0).choice(X.shape[0], 1024, replace=False))
 seqs = ["".join("ACGUN"[b] for b in X[r]) for r in rows]
 enc = tok(seqs[:2], return_tensors="pt")

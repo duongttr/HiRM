@@ -9,7 +9,7 @@ Same model, loss, sharing and cross-dataset dedup as 07; what changes is the dat
     test positives (--dedup_self, default on), because SubRNAMod has no homology-controlled split;
   * a checkpoint after every epoch, so a killed job resumes; a finished run (results.csv present) is skipped.
 
-usage: python hirm_train.py --data /work/panrm/prep --out /work/panrm/runs --fold 0 --seed 0 [--share all|none]
+usage: python hirm_train.py --data /path/to/HiRM/prep --out /path/to/HiRM/runs --fold 0 --seed 0 [--share all|none]
 """
 import argparse
 import copy

@@ -6,7 +6,7 @@ arms) with the final model (runs_h/P/ablation/cv/_reference) on the 88 test pair
   permod         : 16 models, one per modification, each pooling that modification's pairs across species
 plus the existing arms share_none (one model per pair) and head_glob_only (global head only) for context.
 P: paired Wilcoxon over pairs; the two new controls are Holm-corrected as their own family of two.
-usage: venvs/panrm/bin/python scripts/q10_head_controls.py OUTDIR
+usage: python scripts/q10_head_controls.py OUTDIR
 """
 import glob
 import sys

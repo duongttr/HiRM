@@ -34,7 +34,7 @@ from pathlib import Path
 
 import numpy as np
 
-ASSEMBLIES = Path("/CBBL/home/duongtt/Projects/OmniRM/rnadata/assemblies")
+ASSEMBLIES = Path("/path/to/source-databases/assemblies")
 
 TX_TYPES = {"mRNA", "transcript", "primary_transcript", "pseudogenic_transcript", "unconfirmed_transcript",
             "lnc_RNA", "ncRNA", "tRNA", "rRNA", "snoRNA", "snRNA", "miRNA", "misc_RNA", "antisense_RNA",
@@ -280,6 +280,6 @@ def build(assembly, out_dir):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("assembly")
-    ap.add_argument("--out", default="/CBBL/home/duongtt/rm_project/panrm/prep_h/annot/cache")
+    ap.add_argument("--out", default="/path/to/HiRM/prep_h/annot/cache")
     a = ap.parse_args()
     build(a.assembly, Path(a.out))

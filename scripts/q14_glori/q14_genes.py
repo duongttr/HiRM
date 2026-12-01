@@ -26,8 +26,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-GTF = Path("/CBBL/home/duongtt/rm_project/nanoporeRM/data/glori_ref/gtf")
-_CACHE = Path("/CBBL/home/duongtt/rm_project/panrm/runs_h/q14_glori/ref/refseq109_genes.parquet")
+GTF = Path("/path/to/nanopore-data/data/glori_ref/gtf")
+_CACHE = Path("/path/to/HiRM/runs_h/q14_glori/ref/refseq109_genes.parquet")
 _ID = re.compile(r'gene_id "([^"]+)"')
 
 

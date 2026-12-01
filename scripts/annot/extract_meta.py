@@ -23,7 +23,7 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-SRC = Path("/CBBL/home/duongtt/Projects/OmniRM/rnadata/final_dataset")
+SRC = Path("/path/to/source-databases/final_dataset")
 # Only fields that actually name an assay. `source` and `resolution` were in this list for one run and filled
 # it with PMIDs, GSE ids, "1bp", "Control" and "seedlings" -- hg38__m6A came out with 20,406 "technologies".
 # m5C-Atlas and m6A-Atlas pack the assay into the second underscore-separated token of their combo field.
@@ -187,7 +187,7 @@ def negatives(out_dir, limit):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="/CBBL/home/duongtt/rm_project/panrm/prep_h/annot/meta")
+    ap.add_argument("--out", default="/path/to/HiRM/prep_h/annot/meta")
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
     out = Path(a.out)

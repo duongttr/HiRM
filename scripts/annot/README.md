@@ -24,7 +24,7 @@ OmniRM/rnadata/final_dataset/negatives_..._1to5.parquet           15,733,427 neg
    |  SubRNAMod/02_build_subset.py   keeps the 88 (Assembly, modType) pairs with >= 100 sites per class,
    |                                 cuts 50,001 nt -> 1,001 nt, one row per (pair, site)
    v
-panrm/prep_h/meta.parquet + seq_1001.npy    18,819,572 rows, re-split by homology block (scripts/prepare.py)
+prep_h/meta.parquet + seq_1001.npy    18,819,572 rows, re-split by homology block (scripts/prepare.py)
 ```
 
 The subset dropped `AdditionalMetadata`, so the metadata is recovered by joining back on

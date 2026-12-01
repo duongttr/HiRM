@@ -167,9 +167,9 @@ def landscape(prep, annot, out):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--prep", default="/CBBL/home/duongtt/rm_project/panrm/prep_h")
-    ap.add_argument("--annot", default="/CBBL/home/duongtt/rm_project/panrm/prep_h/annot")
-    ap.add_argument("--out", default="/CBBL/home/duongtt/rm_project/panrm/prep_h/annot/audit")
+    ap.add_argument("--prep", default="/path/to/HiRM/prep_h")
+    ap.add_argument("--annot", default="/path/to/HiRM/prep_h/annot")
+    ap.add_argument("--out", default="/path/to/HiRM/prep_h/annot/audit")
     a = ap.parse_args()
     Path(a.out).mkdir(parents=True, exist_ok=True)
     evidence(a.prep, a.annot, a.out)

@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-P = Path("/CBBL/home/duongtt/rm_project/panrm")
+P = Path("/path/to/HiRM")
 W = Path(os.environ.get("Q14_W", P / "runs_h/q14_glori"))  # Q14_W: test dirs only
 S = W / "score"
 MODELS = {"hirms": "HiRM-S", "hirmst": "HiRM-ST", "spec": "YModPred (human m6A only)"}

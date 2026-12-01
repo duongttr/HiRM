@@ -4,8 +4,8 @@ the GPU, timing from uint8 windows to the encoder output (tokenisation included;
 foundation model costs < 0.1 % and is left out). Largest throughput over batch sizes 64-1024; OOM sizes skipped.
 
     python bench_speed.py MODEL [MODEL ...]    # hirm_n hirm_s hirm_m hirm_l hirm_x hirm_xl rnafm evormd splicebert hyenadna dnabert2 ntv3
-Appends one JSON line per model to runs_h/speed/speed.jsonl. Run dnabert2 / hyenadna / splicebert with PYTHONPATH=/work/pylib/tf4,
-ntv3 with /work/pylib/tf457 (as run_E10_fm.sh).
+Appends one JSON line per model to runs_h/speed/speed.jsonl. Run dnabert2 / hyenadna / splicebert with PYTHONPATH=/path/to/pylib/tf4,
+ntv3 with /path/to/pylib/tf457 (as run_E10_fm.sh).
 """
 import json
 import sys
@@ -16,7 +16,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).parent))
-OUT = Path("/work/panrm/runs_h/speed/speed.jsonl")
+OUT = Path("/path/to/HiRM/runs_h/speed/speed.jsonl")
 SIZES = dict(n=(8, 16, 32, 32), s=(16, 32, 64, 64), m=(16, 64, 128, 128), l=(32, 96, 192, 192), x=(32, 128, 256, 256),
              xl=(32, 192, 384, 384))                                      # token, conv, lstm hidden, embed (run_E22_sizes.sh)
 
@@ -66,7 +66,7 @@ def throughput(fwd, X):
 
 
 if __name__ == "__main__":
-    Xn = np.load("/work/panrm/prep_h/seq_1001.npy", mmap_mode="r")
+    Xn = np.load("/path/to/HiRM/prep_h/seq_1001.npy", mmap_mode="r")
     X = torch.from_numpy(np.asarray(Xn[np.sort(np.random.default_rng(0).choice(Xn.shape[0], 8192, replace=False))])).cuda()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     for name in sys.argv[1:]:

@@ -62,7 +62,7 @@ fms = [c for c in V.columns if c != "HiRM-BiLSTM"]
 best = V[fms].idxmax(axis=1)
 gain = V[fms].max(axis=1) - V["HiRM-BiLSTM"]
 choice = pd.DataFrame(dict(teacher=best.where(gain > args.margin), teacher_val_auprc=V[fms].max(axis=1),
-                           panrm_val_auprc=V["HiRM-BiLSTM"], gain=gain)).round(4)
+                           HiRM_val_auprc=V["HiRM-BiLSTM"], gain=gain)).round(4)
 choice.to_csv(OUT / "teacher_choice.csv")
 log(f"teachers: {choice.teacher.value_counts().to_dict()}, no teacher: {int(choice.teacher.isna().sum())} datasets")
 
@@ -115,7 +115,7 @@ parts = sorted(set(range(5)) - {args.fold})
 log(f"pairs rebuilt, cross-fitting over parts {parts}")
 
 
-class Head(nn.Module):                               # panrm_train.RnaFmHead
+class Head(nn.Module):                               # HiRM_train.RnaFmHead
     def __init__(self, feat_dim, n, d=128, dropout=0.3):
         super().__init__()
         self.norm, self.drop = nn.LayerNorm(feat_dim), nn.Dropout(dropout)

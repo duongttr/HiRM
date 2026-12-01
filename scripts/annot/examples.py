@@ -26,7 +26,7 @@ import pyarrow.parquet as pq
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from annot_features import IDX, NAMES                                 # noqa: E402
 
-PREP = Path("/CBBL/home/duongtt/rm_project/panrm/prep_h")
+PREP = Path("/path/to/HiRM/prep_h")
 ONEHOT = {"region": [n for n in NAMES if n.startswith("region_") and n != "region_entropy"],
           "biotype": [n for n in NAMES if n.startswith("biotype_")],
           "annot_quality": ["annot_full", "annot_gene_only", "annot_none"]}

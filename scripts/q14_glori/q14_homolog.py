@@ -14,7 +14,7 @@ import pandas as pd
 import torch
 import torch.nn.functional as F
 
-P = Path("/CBBL/home/duongtt/rm_project/panrm")
+P = Path("/path/to/HiRM")
 W = Path(os.environ.get("Q14_W", P / "runs_h/q14_glori"))  # Q14_W: test dirs only
 C = 500
 DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")

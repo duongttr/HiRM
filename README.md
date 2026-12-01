@@ -74,7 +74,7 @@ scripts/       data preparation, training, evaluation, external validation, rele
 requirements.txt
 ```
 
-The entry point for training and for every read-only analysis mode is `scripts/panrm_train.py`; run it with
+The entry point for training and for every read-only analysis mode is `scripts/hirm_train.py`; run it with
 `--help`. The exact configuration behind the published model is `inference/final_args.txt`.
 
 ## Re-evaluating the published model without a GPU
@@ -96,7 +96,7 @@ can be identified exactly: encoder, head levels, fold, seed, epochs, early stopp
 ## Training
 
 ```bash
-python scripts/panrm_train.py --data <prepared data> --out <run dir> --tag final \
+python scripts/hirm_train.py --data <prepared data> --out <run dir> --tag final \
        $(cat inference/final_args.txt) --fold 2 --seed 0 --share all
 ```
 
@@ -114,7 +114,7 @@ sample five context-matched negatives per positive, group sites by homology and 
 Deduplication then drops training pairs whose core still matches a validation or test site: 220,188 of the
 2,007,852 built pairs, leaving 1,787,664.
 
-`scripts/panrm_train.py` also has modes that load a finished run and write nothing into it:
+`scripts/hirm_train.py` also has modes that load a finished run and write nothing into it:
 
 | Flag | What it does |
 |---|---|

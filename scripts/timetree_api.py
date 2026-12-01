@@ -19,7 +19,7 @@ one figure would be indefensible, so this pulls ALL 351 pairs from one source an
 the 2015 tree on the 190 pairs they share. Which source the figure uses is then a decision made with the
 numbers in hand; nothing here chooses it.
 
-Taxids come from NCBI E-utilities (tool=panrm, no email -- the user's address is not sent to a service that does
+Taxids come from NCBI E-utilities (tool=HiRM, no email -- the user's address is not sent to a service that does
 not need it) and are cross-checked against the eight taxids already recorded in figs/style.py. A mismatch there
 is fatal: it would mean one of the two sources is naming a different organism.
 """
@@ -40,7 +40,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "figs"))
 import style  # noqa: E402
 
-UA = "panrm-figure-script/1.0"
+UA = "HiRM-figure-script/1.0"
 # This venv's python reports ssl.get_default_verify_paths().cafile == None, so urllib has no trust store and
 # every https request dies with CERTIFICATE_VERIFY_FAILED while curl, which finds the system bundle, works. The
 # fix is to hand it that same bundle -- NOT to disable verification, which would make a silent man-in-the-middle
@@ -91,7 +91,7 @@ def get(url, tries=3, quiet_codes=(400, 404, 500)):
 
 def lineage(tid):
     """(scientific name, [taxid of every ancestor] + [tid]) from NCBI efetch"""
-    q = urllib.parse.urlencode({"db": "taxonomy", "id": tid, "retmode": "xml", "tool": "panrm"})
+    q = urllib.parse.urlencode({"db": "taxonomy", "id": tid, "retmode": "xml", "tool": "HiRM"})
     r = get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?" + q)
     if not r:
         return None, []
@@ -101,7 +101,7 @@ def lineage(tid):
 
 def taxid(name):
     """NCBI taxonomy id of a scientific name; None if the search is not unique"""
-    q = urllib.parse.urlencode({"db": "taxonomy", "term": f'"{name}"', "retmode": "json", "tool": "panrm"})
+    q = urllib.parse.urlencode({"db": "taxonomy", "term": f'"{name}"', "retmode": "json", "tool": "HiRM"})
     r = get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?" + q)
     if not r:
         return None

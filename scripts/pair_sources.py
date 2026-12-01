@@ -21,7 +21,7 @@ import pyarrow.compute as pc
 import pyarrow.dataset as pds
 
 ROOT = Path(__file__).resolve().parent.parent
-COMBINED = Path("/CBBL/home/duongtt/Projects/OmniRM/rnadata/final_dataset/Combined_positive_50001nt.parquet")
+COMBINED = Path("/path/to/source-databases/final_dataset/Combined_positive_50001nt.parquet")
 KEY = ["Assembly", "Chrom", "Pos", "Strand"]
 
 meta = pd.read_parquet(ROOT / "prep_h/meta.parquet", columns=["row", "ds", "Assembly", "modType", "label", "Chrom",

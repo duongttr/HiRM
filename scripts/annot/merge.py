@@ -61,7 +61,7 @@ def main(prep, out):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--prep", default="/CBBL/home/duongtt/rm_project/panrm/prep_h")
-    ap.add_argument("--out", default="/CBBL/home/duongtt/rm_project/panrm/prep_h/annot")
+    ap.add_argument("--prep", default="/path/to/HiRM/prep_h")
+    ap.add_argument("--out", default="/path/to/HiRM/prep_h/annot")
     a = ap.parse_args()
     main(a.prep, a.out)

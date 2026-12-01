@@ -94,7 +94,7 @@ if __name__ == "__main__":
     import numpy as np
     m = load().half()
     print(f"RNA-FM loaded: {sum(p.numel() for p in m.parameters()) / 1e6:.1f}M parameters")
-    X = np.load("/work/panrm/prep_h/seq_1001.npy", mmap_mode="r")
+    X = np.load("/path/to/HiRM/prep_h/seq_1001.npy", mmap_mode="r")
     rows = np.sort(np.random.default_rng(0).choice(X.shape[0], 256, replace=False))
     x = torch.from_numpy(np.asarray(X[rows])).cuda()
     tok = tokenize(x)

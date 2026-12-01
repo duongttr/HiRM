@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ANNOT = Path("/CBBL/home/duongtt/rm_project/panrm/prep_h/annot")
+ANNOT = Path("/path/to/HiRM/prep_h/annot")
 GROUPS = ["annot", "region", "pos", "exon", "tx", "ambig", "seq", "region_pos_exon_ambig_seq"]
 PRETTY = {"annot": "all 41", "region_pos_exon_ambig_seq": "all but the `tx` group"}
 

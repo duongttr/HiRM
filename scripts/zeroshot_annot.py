@@ -25,7 +25,7 @@ sys.path.insert(0, str(HERE / "annot"))
 import annot_features as AF   # noqa: E402
 import gffcache as GC         # noqa: E402
 
-PREP = Path("/CBBL/home/duongtt/rm_project/panrm/prep_h")
+PREP = Path("/path/to/HiRM/prep_h")
 # species (as in sites.parquet) -> Ensembl GFF3 file name prefix
 GFF = {"dog": "Canis_lupus_familiaris.ROS_Cfam_1.0.116", "crab-eating macaque": "Macaca_fascicularis.Macaca_fascicularis_6.0.116",
        "rabbit": "Oryctolagus_cuniculus.OryCun2.0.116", "pig": "Sus_scrofa.Sscrofa11.1.116",

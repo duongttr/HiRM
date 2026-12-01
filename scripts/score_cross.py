@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PY = "/CBBL/home/duongtt/rm_project/venvs/panrm/bin/python"
+PY = "python"
 SKIP = {"name", "base", "holdout", "datasets", "ism", "ism_datasets", "bench_speed", "annot_features", "embed_n",
         "dump_embed", "score_seqs", "score_feats", "score_levels", "score_heads", "score_cross", "annot_perm",
         "no_dedup"}

@@ -1,7 +1,7 @@
 """Attachments for the professor's questions (2026-11-16), one folder per question, in manuscript/attachments/.
 
 Everything here is copied or derived from files on disk, so the folder can be rebuilt at any time:
-    /CBBL/home/duongtt/rm_project/venvs/panrm/bin/python scripts/build_professor_attachments.py
+    python scripts/build_professor_attachments.py
 manuscript/ is synced to OneDrive, so the folder appears there within two minutes.
 """
 import json
@@ -58,7 +58,7 @@ Too large for Excel (row limit 1,048,576): open with R, Python or a text editor,
 q = d("Q02_merge_examples")
 import pyarrow.compute as pc  # noqa: E402
 import pyarrow.dataset as pds  # noqa: E402
-comb = pds.dataset("/CBBL/home/duongtt/Projects/OmniRM/rnadata/final_dataset/Combined_positive_50001nt.parquet")
+comb = pds.dataset("/path/to/source-databases/final_dataset/Combined_positive_50001nt.parquet")
 recs = []
 for chrom, pos in [("NC_000001.11", 1014332), ("NC_000001.11", 44777717), ("NC_000001.11", 1316822)]:
     t = comb.to_table(columns=["Assembly", "Chrom", "Pos", "Strand", "modType", "Source", "AdditionalMetadata"],
@@ -345,7 +345,7 @@ code_snapshot_2026-11-16.zip -- every script, figure module and manuscript build
 weights/ -- HiRM-S (3 seeds) and HiRM-ST model.pt (PyTorch state dict + config).
 HiRM-S_seed0_test_predictions.parquet -- per-site test probabilities of HiRM-S for all 88 pairs (row = index into
 split_assignments.parquet of question 5).
-requirements_panrm_freeze.txt, python_torch_cuda.txt -- the software environment. artefact_sha256.txt -- checksums.
+requirements.txt, python_torch_cuda.txt -- the software environment. artefact_sha256.txt -- checksums.
 """)
 print("built", OUT)
 for p in sorted(OUT.iterdir()):

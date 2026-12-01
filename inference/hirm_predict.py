@@ -16,7 +16,7 @@ same row order (`--features`). For sequence alone, use the HiRM-S weights.
 The model reads the central `window` nucleotides (201 in the released configuration); longer sequences are
 cropped to that centre, exactly as in training.
 
-The class definitions below are copied verbatim from scripts/panrm_train.py by scripts/make_release_predictor.py;
+The class definitions below are copied verbatim from scripts/hirm_train.py by scripts/make_release_predictor.py;
 do not edit them here. Generated for the weights shipped with this paper and checked against the saved test
 probabilities (see hirm_predict_verification.csv).
 """

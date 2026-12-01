@@ -1,9 +1,9 @@
 """Render the 16 modified nucleosides of the dataset as true skeletal structures, the modification highlighted.
 
-Run with an interpreter that has RDKit (the panrm venv does not): the figure code only reads the PNGs this writes,
+Run with an interpreter that has RDKit (the virtual environment does not): the figure code only reads the PNGs this writes,
 so the figure environment does not need RDKit.
 
-    /CBBL/home/duongtt/miniconda3/envs/omnirm_mol/bin/python -I scripts/fig1_nucleosides.py figs/_icons/nucleosides
+    /path/to/miniconda3/envs/omnirm_mol/bin/python -I scripts/fig1_nucleosides.py figs/_icons/nucleosides
 
 Every structure is checked twice before it is drawn: its molecular formula against the textbook value, and the
 parent nucleoside it is a modification of must be a substructure of it (except where the modification replaces an

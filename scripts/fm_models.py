@@ -23,7 +23,7 @@ import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parent.parent     # the repo, found from this file: a Slurm job runs on the host,
-                                                 # where the container's /work/panrm does not exist
+                                                 # where the container's /path/to/HiRM does not exist
 
 CENTRE = 500
 COMPLEMENT = torch.tensor([3, 2, 1, 0, 4])          # A<->T, C<->G, N

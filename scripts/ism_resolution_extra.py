@@ -14,7 +14,7 @@ Also writes
   ism_c_at_plus1_by_assay.csv        per pair x single-nucleotide technique: positives and share with C at +1
   ism_published_order_check.csv      for the published test-order rule ("all" group): chromosome and position range
                                      of the 400 sites, and Pearson r of its logo with the random-selection logo
-usage: venvs/panrm/bin/python -I scripts/ism_resolution_extra.py
+usage: python -I scripts/ism_resolution_extra.py
 """
 import importlib.util
 import re

@@ -28,13 +28,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-P = Path("/CBBL/home/duongtt/rm_project/panrm")
+P = Path("/path/to/HiRM")
 W = Path(os.environ.get("Q14_W", P / "runs_h/q14_glori"))  # Q14_W: test dirs only
 REF = W / "ref"
-LAB = Path("/CBBL/home/duongtt/rm_project/nanoporeRM/datasets/hek293t_m6a_v1/labels_src")
+LAB = Path("/path/to/nanopore-data/datasets/hek293t_m6a_v1/labels_src")
 PUB = {"rep1": LAB / "GSM6432590_293T-mRNA-1_35bp_m2.totalm6A.FDR.csv.gz",
        "rep2": LAB / "GSM6432591_293T-mRNA-2_35bp_m2.totalm6A.FDR.csv.gz"}
-ASM_REPORT = Path("/CBBL/home/duongtt/rm_project/nanoporeRM/data/glori_ref/asm.txt")
+ASM_REPORT = Path("/path/to/nanopore-data/data/glori_ref/asm.txt")
 MIN_COV, NEG_MAX_RATE = 20, 0.05
 HALF = 500
 CODE = np.full(256, 4, np.int8)
